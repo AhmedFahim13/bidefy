@@ -8,14 +8,14 @@
       "kind": "pct",
       "better": "up",
       "runs": 14,
-      "first": 0.7885,
-      "last": 0.7847,
+      "first": 0.7858,
+      "last": 0.785,
       "min": 0.7832,
       "max": 0.7897,
       "spread": 0.0065,
       "typical_step": 0.0015,
       "largest_step": 0.0047,
-      "net_change": -0.0038
+      "net_change": -0.0008
     },
     "award_value_model.history_coverage_80": {
       "label": "Coverage, history route",
@@ -23,14 +23,14 @@
       "kind": "pct",
       "better": "up",
       "runs": 14,
-      "first": 0.788,
-      "last": 0.7899,
+      "first": 0.7845,
+      "last": 0.7908,
       "min": 0.7844,
       "max": 0.7926,
       "spread": 0.0082,
-      "typical_step": 0.0021,
+      "typical_step": 0.0019,
       "largest_step": 0.0071,
-      "net_change": 0.0019
+      "net_change": 0.0063
     },
     "award_value_model.history_mape": {
       "label": "Median error, history route",
@@ -38,14 +38,14 @@
       "kind": "pct",
       "better": "down",
       "runs": 14,
-      "first": 0.3692,
-      "last": 0.3685,
+      "first": 0.3684,
+      "last": 0.369,
       "min": 0.367,
       "max": 0.3705,
       "spread": 0.0035,
       "typical_step": 0.0008,
       "largest_step": 0.003,
-      "net_change": -0.0007
+      "net_change": 0.0006
     },
     "award_value_model.history_band_width_median": {
       "label": "Band width, history route",
@@ -53,14 +53,14 @@
       "kind": "multiple",
       "better": "down",
       "runs": 14,
-      "first": 4.87,
-      "last": 4.93,
+      "first": 4.88,
+      "last": 4.98,
       "min": 4.85,
       "max": 4.98,
       "spread": 0.13,
       "typical_step": 0.02,
       "largest_step": 0.07,
-      "net_change": 0.06
+      "net_change": 0.1
     },
     "award_value_model.security_coverage_80": {
       "label": "Coverage, security route",
@@ -68,14 +68,14 @@
       "kind": "pct",
       "better": "up",
       "runs": 14,
-      "first": 0.7944,
-      "last": 0.7954,
+      "first": 0.7936,
+      "last": 0.7941,
       "min": 0.7934,
       "max": 0.7956,
       "spread": 0.0022,
       "typical_step": 0.0004,
-      "largest_step": 0.0009,
-      "net_change": 0.001
+      "largest_step": 0.0013,
+      "net_change": 0.0005
     },
     "award_value_model.security_mape": {
       "label": "Median error, security route",
@@ -83,14 +83,14 @@
       "kind": "pct",
       "better": "down",
       "runs": 14,
-      "first": 0.0774,
-      "last": 0.0793,
-      "min": 0.0774,
-      "max": 0.0793,
-      "spread": 0.0019,
+      "first": 0.0775,
+      "last": 0.0797,
+      "min": 0.0775,
+      "max": 0.0797,
+      "spread": 0.0022,
       "typical_step": 0.0001,
       "largest_step": 0.001,
-      "net_change": 0.0019
+      "net_change": 0.0022
     },
     "award_value_model.deferral_rate": {
       "label": "Award deferral",
@@ -98,14 +98,14 @@
       "kind": "pct",
       "better": "down",
       "runs": 14,
-      "first": 0.0671,
-      "last": 0.0733,
+      "first": 0.0655,
+      "last": 0.0691,
       "min": 0.0626,
       "max": 0.0733,
       "spread": 0.0107,
-      "typical_step": 0.003,
+      "typical_step": 0.0035,
       "largest_step": 0.0072,
-      "net_change": 0.0062
+      "net_change": 0.0036
     },
     "category_classifier.accuracy_acted": {
       "label": "Category accuracy",
@@ -128,14 +128,14 @@
       "kind": "pct",
       "better": "down",
       "runs": 14,
-      "first": 0.0281,
-      "last": 0.0165,
-      "min": 0.0165,
-      "max": 0.0281,
-      "spread": 0.0116,
+      "first": 0.0257,
+      "last": 0.0119,
+      "min": 0.0119,
+      "max": 0.0257,
+      "spread": 0.0138,
       "typical_step": 0.0005,
-      "largest_step": 0.0024,
-      "net_change": -0.0116
+      "largest_step": 0.0046,
+      "net_change": -0.0138
     },
     "category_classifier.macro_f1": {
       "label": "Category macro F1",
@@ -143,16 +143,16 @@
       "kind": "score",
       "better": "up",
       "runs": 14,
-      "first": 0.758,
-      "last": 0.7561,
-      "min": 0.7561,
+      "first": 0.7585,
+      "last": 0.7552,
+      "min": 0.7552,
       "max": 0.7589,
-      "spread": 0.0028,
-      "typical_step": 0.0005,
+      "spread": 0.0037,
+      "typical_step": 0.0006,
       "largest_step": 0.0012,
-      "net_change": -0.0019
+      "net_change": -0.0033
     }
   },
-  "from": "2026-11-19T19:08:45Z",
-  "to": "2026-11-27T06:36:43Z"
+  "from": "2026-11-20T20:12:53Z",
+  "to": "2026-11-28T06:19:46Z"
 }

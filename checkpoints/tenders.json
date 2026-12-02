@@ -1,12 +1,12 @@
 {
   "endpoint": "tenders",
   "next_page": 3135,
-  "total_pages": 3234,
-  "newest_id_seen": "1386072",
+  "total_pages": 3237,
+  "newest_id_seen": "1387426",
   "mode": "delta",
-  "updated_at": "2026-12-01T09:15:58Z",
-  "last_run_pages": 5,
-  "last_run_rows": 681,
+  "updated_at": "2026-12-02T15:57:21Z",
+  "last_run_pages": 4,
+  "last_run_rows": 580,
   "last_run_status": "done",
   "backfill_completed": true
 }

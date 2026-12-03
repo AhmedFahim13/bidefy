@@ -3,9 +3,9 @@
   "next_page": 530227,
   "total_pages": 647050,
   "remaining": 116824,
-  "updated_at": "2026-12-02T22:42:46Z",
-  "last_run_status": "budget",
-  "last_run_fetched": 7519,
+  "updated_at": "2026-12-03T13:40:17Z",
+  "last_run_status": "aborted",
+  "last_run_fetched": 0,
   "last_run_empty": 0,
-  "last_run_failed": 18
+  "last_run_failed": 5
 }

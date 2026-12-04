@@ -1,19 +1,19 @@
 {
   "pooled": {
-    "n": 3249,
-    "centre": -0.09383850919286868,
-    "lo": -0.21622310846963597,
-    "hi": -0.0011103894628549636
+    "n": 3323,
+    "centre": -0.09381875521765486,
+    "lo": -0.21640582201368389,
+    "hi": -0.0014017976763103155
   },
   "by_method": {
     "OTM": {
-      "n": 3242,
+      "n": 3315,
       "centre": -0.09387293661699303,
-      "lo": -0.21622310846963605,
-      "hi": -0.0012866005007202566
+      "lo": -0.21656280651612778,
+      "hi": -0.001502743329940994
     }
   },
   "active": true,
-  "reason": "beats the security route (5.5% against 8.0%) with an honest band",
+  "reason": "beats the security route (5.7% against 8.0%) with an honest band",
   "version": "plan-20261204"
 }

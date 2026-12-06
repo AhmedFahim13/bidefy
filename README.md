@@ -1,9 +1,10 @@
 # Bidefy
 
-Live site: https://bidefy.vercel.app
+Live site: https://bidefy-web.iba-jobs.workers.dev (bidefy.vercel.app redirects there)
 Status: v0.1 public. Free tier: live tenders, search, categories, up to three push alert filters, award bands, profiles with concentration flags.
-New to tenders? Read https://bidefy.vercel.app/learn or docs/product/04-primer.md.
-Browser calls go through the site's /api proxy because some ISPs block workers.dev.
+New to tenders? Read https://bidefy-web.iba-jobs.workers.dev/learn or docs/product/04-primer.md.
+Browser calls go through the site's /api proxy because some ISPs block workers.dev. The site itself is now on workers.dev too
+(`web/`, built with vinext, deployed by `.github/workflows/deploy-web.yml`), so those ISPs cannot reach it until it has its own domain.
 
 Tender intelligence for Bangladesh's public e-GP procurement portal.
 

@@ -8,6 +8,12 @@ import { Patterns } from "../../components/Patterns";
 
 type Props = { params: Promise<{ id: string }> };
 
+// Cached like the tender page: built on first visit, rebuilt at most hourly.
+export const revalidate = 3600;
+export async function generateStaticParams() {
+  return [];
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const data = await api.pe(id);

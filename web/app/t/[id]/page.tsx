@@ -8,6 +8,13 @@ import { Term } from "../../components/Term";
 
 type Props = { params: Promise<{ id: string }> };
 
+// Cache each page on first visit, rebuild at most hourly. Rendering on every request,
+// crawlers included, used up Vercel's free Fluid Active CPU and paused the team on 2026-12-05.
+export const revalidate = 3600;
+export async function generateStaticParams() {
+  return [];
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const data = await api.tender(id);

@@ -56,7 +56,9 @@ export type Stats = {
 export type Option = { v: string; n: number };
 export type Filters = { ministries: Option[]; districts: Option[]; statuses: Option[]; categories?: Option[] };
 
-async function get<T>(path: string, revalidate = 300): Promise<T | null> {
+// Detail pages (tender, bidder, PE) use the default. A page rebuilds at its shortest fetch
+// interval, so this must match their hourly `revalidate`; data changes only twice a day.
+async function get<T>(path: string, revalidate = 3600): Promise<T | null> {
   try {
     const r = await fetch(`${API_BASE}${path}`, { next: { revalidate } });
     if (!r.ok) return null;
@@ -67,7 +69,8 @@ async function get<T>(path: string, revalidate = 300): Promise<T | null> {
 }
 
 export const api = {
-  stats: () => get<Stats>("/api/v1/stats", 120),
+  // the layout's StaleBanner calls this, so its interval caps every cached page's interval
+  stats: () => get<Stats>("/api/v1/stats"),
   // Counts follow the filters already chosen, so the dropdowns describe what is on screen.
   filters: (qs = "") => get<Filters>(`/api/v1/filters${qs ? "?" + qs : ""}`, 300),
   tenders: (qs: string) => get<{ page: number; size: number; items: Tender[] }>(`/api/v1/tenders${qs ? "?" + qs : ""}`, 120),

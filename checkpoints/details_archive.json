@@ -1,11 +1,11 @@
 {
   "endpoint": "details_archive",
-  "next_page": 554019,
+  "next_page": 564325,
   "total_pages": 647737,
-  "remaining": 93719,
-  "updated_at": "2026-12-06T17:14:18Z",
-  "last_run_status": "aborted",
-  "last_run_fetched": 1846,
+  "remaining": 83413,
+  "updated_at": "2026-12-06T23:02:01Z",
+  "last_run_status": "budget",
+  "last_run_fetched": 10306,
   "last_run_empty": 0,
-  "last_run_failed": 5
+  "last_run_failed": 6
 }

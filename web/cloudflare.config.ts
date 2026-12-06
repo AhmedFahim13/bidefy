@@ -9,6 +9,9 @@ export default defineConfig({
     name: "bidefy-web",
     entrypoint: "vinext/server/fetch-handler",
     compatibilityDate: "2026-12-06",
+    // The API is another Worker on the same workers.dev account. Without this flag Cloudflare
+    // refuses that fetch with error 1042; with it the request goes over the public internet.
+    compatibilityFlags: ["global_fetch_strictly_public"],
     assets: {
       htmlHandling: "none",
       notFoundHandling: "none",

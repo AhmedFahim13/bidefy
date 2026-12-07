@@ -91,6 +91,40 @@ export function tenderByIdQuery(id: string): Query {
   };
 }
 
+/**
+ * How many awards are indexed. bidefy.export.d1 does not load the contracts table (each row costs
+ * D1 writes the free tier cannot spare), so counting it said 0. Every award is counted once under
+ * its procuring entity, and that table is loaded whole on every run.
+ */
+export const AWARDS_COUNT_SQL = "SELECT COALESCE(SUM(n_contracts), 0) AS n FROM procuring_entities";
+
+/**
+ * Fill a tender's winner from its procuring entity's recent awards when the contracts join found
+ * none (see AWARDS_COUNT_SQL for why it finds none), and drop the tender itself from the list of
+ * similar awards shown beside it. Only the entity's latest awards are kept, so older awards stay
+ * unnamed rather than guessed.
+ */
+export function withOwnAward(
+  tender: Record<string, unknown>,
+  awards: unknown[],
+): { tender: Record<string, unknown>; similar: unknown[] } {
+  const id = String(tender.tender_id ?? "");
+  const isOwn = (a: unknown) => !!a && typeof a === "object" && String((a as Record<string, unknown>).tender_id) === id;
+  const similar = awards.filter((a) => !isOwn(a));
+  const own = awards.find(isOwn) as Record<string, unknown> | undefined;
+  if (tender.awardee != null || !own) return { tender, similar };
+  return {
+    tender: {
+      ...tender,
+      awardee: own.awardee ?? null,
+      bidder_id: own.bidder_id ?? null,
+      value_crore: own.value_crore ?? null,
+      signed_on: own.signed_on ?? null,
+    },
+    similar,
+  };
+}
+
 export function predictionQuery(id: string): Query {
   return { sql: "SELECT q10_lakh, q50_lakh, q90_lakh, deferred, basis, model_version FROM predictions WHERE tender_id = ?", params: [id] };
 }

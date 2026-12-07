@@ -1,6 +1,18 @@
 import { Hono } from "hono";
 import { cors } from "hono/cors";
-import { bidderQuery, facetQuery, parseJsonList, parseJsonObject, parseTenderFilters, peQuery, predictionQuery, tenderByIdQuery, tenderListQuery } from "./query";
+import {
+  AWARDS_COUNT_SQL,
+  bidderQuery,
+  facetQuery,
+  parseJsonList,
+  parseJsonObject,
+  parseTenderFilters,
+  peQuery,
+  predictionQuery,
+  tenderByIdQuery,
+  tenderListQuery,
+  withOwnAward,
+} from "./query";
 import { newSubscriptionId, validateSubscription } from "./subscriptions";
 import { runAlerts } from "./alerts";
 import { hashIp, validateAccessRequest } from "./access";
@@ -23,10 +35,12 @@ app.get("/", (c) => c.json({ name: "Bidefy API", docs: "/api/v1/health" }));
 
 app.get("/api/v1/health", async (c) => {
   const db = c.env.DB;
-  const body = await cachedSummary(db, "summary:health", async () => {
+  // ":v2" since awards are counted from procuring_entities: a new key serves the corrected count
+  // at once instead of the cached zero until the next nightly load.
+  const body = await cachedSummary(db, "summary:health:v2", async () => {
     const counts = await db.batch([
       db.prepare("SELECT COUNT(*) AS n FROM tenders"),
-      db.prepare("SELECT COUNT(*) AS n FROM contracts"),
+      db.prepare(AWARDS_COUNT_SQL),
       db.prepare("SELECT COUNT(*) AS n FROM bidders"),
       db.prepare("SELECT MAX(published_at) AS newest FROM tenders"),
     ]);
@@ -68,7 +82,8 @@ app.get("/api/v1/tenders/:id", async (c) => {
     c.env.DB.prepare(p.sql).bind(...p.params),
   ]);
   const entityRow = (entity.results?.[0] as Record<string, unknown> | undefined) ?? {};
-  return c.json({ tender, similar_awards: parseJsonList(entityRow.recent_awards), prediction: prediction.results?.[0] ?? null });
+  const named = withOwnAward(tender, parseJsonList(entityRow.recent_awards));
+  return c.json({ tender: named.tender, similar_awards: named.similar, prediction: prediction.results?.[0] ?? null });
 });
 
 app.get("/api/v1/bidders/:id", async (c) => {
@@ -117,10 +132,11 @@ app.get("/api/v1/filters", async (c) => {
 
 app.get("/api/v1/stats", async (c) => {
   const db = c.env.DB;
-  const body = await cachedSummary(db, "summary:stats", async () => {
+  // ":v2": see /health
+  const body = await cachedSummary(db, "summary:stats:v2", async () => {
     const r = await db.batch([
       db.prepare("SELECT COUNT(*) AS n FROM tenders WHERE status = 'Live'"),
-      db.prepare("SELECT COUNT(*) AS n FROM contracts"),
+      db.prepare(AWARDS_COUNT_SQL),
       db.prepare("SELECT COUNT(*) AS n FROM bidders"),
       db.prepare("SELECT MAX(published_at) AS v FROM tenders"),
       db.prepare("SELECT MAX(fetched_at) AS v FROM tenders"),

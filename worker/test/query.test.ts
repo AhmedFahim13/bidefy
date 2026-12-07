@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { bidderQuery, parseJsonList, parseTenderFilters, peQuery, tenderByIdQuery, tenderListQuery } from "../src/query";
+import {
+  AWARDS_COUNT_SQL,
+  bidderQuery,
+  parseJsonList,
+  parseTenderFilters,
+  peQuery,
+  tenderByIdQuery,
+  tenderListQuery,
+  withOwnAward,
+} from "../src/query";
 
 describe("parseJsonList", () => {
   it("returns arrays for valid JSON lists and empty arrays otherwise", () => {
@@ -64,5 +73,36 @@ describe("detail queries", () => {
   it("bidder and pe queries take one id", () => {
     expect(bidderQuery("b1").params).toEqual(["b1"]);
     expect(peQuery("p1").params).toEqual(["p1"]);
+  });
+});
+
+describe("awards without a contracts table", () => {
+  // bidefy.export.d1 does not load contracts (they cost D1 writes the free tier cannot spare), so
+  // COUNT(*) FROM contracts was 0 and the home page said "Awards indexed 0".
+  it("counts awards from the procuring-entity aggregates", () => {
+    expect(AWARDS_COUNT_SQL).toContain("SUM(n_contracts)");
+    expect(AWARDS_COUNT_SQL).toContain("FROM procuring_entities");
+    expect(AWARDS_COUNT_SQL).not.toMatch(/FROM contracts/);
+  });
+
+  const awards = [
+    { tender_id: "1272364", awardee: "CEMS Ltd", bidder_id: "91d4", value_crore: 1.416, signed_on: "2026-09-02" },
+    { tender_id: "1178436", awardee: "J H Enterprise", bidder_id: "584b", value_crore: 0.194, signed_on: "2026-03-16" },
+  ];
+
+  it("names the winner from the entity's recent awards and drops the tender from 'similar'", () => {
+    const tender = { tender_id: "1272364", status: "Contract Awarded", awardee: null, bidder_id: null, value_crore: null, signed_on: null };
+    const out = withOwnAward(tender, awards);
+    expect(out.tender).toMatchObject({ awardee: "CEMS Ltd", bidder_id: "91d4", value_crore: 1.416, signed_on: "2026-09-02" });
+    expect(out.similar.map((a) => (a as { tender_id: string }).tender_id)).toEqual(["1178436"]);
+  });
+
+  it("leaves a tender alone when it has an awardee or no matching award", () => {
+    const joined = { tender_id: "1272364", awardee: "From join", bidder_id: "x", value_crore: 2, signed_on: "2026-01-01" };
+    expect(withOwnAward(joined, awards).tender).toEqual(joined);
+    const live = { tender_id: "999", status: "Live", awardee: null };
+    const out = withOwnAward(live, awards);
+    expect(out.tender).toEqual(live);
+    expect(out.similar).toHaveLength(2);
   });
 });

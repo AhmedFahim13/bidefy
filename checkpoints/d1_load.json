@@ -1,10 +1,10 @@
 {
-  "tenders": "20261210T084343027707Z",
+  "tenders": "20261211T095858299460Z",
   "contracts": "",
   "bidders": "2026-12-10",
-  "loaded_rows_today": 12456,
-  "writes_today": 12457,
+  "loaded_rows_today": 12140,
+  "writes_today": 25118,
   "day": "2026-12-11",
-  "live": "20261210T084343027707Z",
+  "live": "20261211T095858299460Z",
   "bidders_after": ""
 }

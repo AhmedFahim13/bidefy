@@ -129,13 +129,13 @@
       "better": "down",
       "runs": 14,
       "first": 0.023,
-      "last": 0.0049,
-      "min": 0.0049,
+      "last": 0.0047,
+      "min": 0.0047,
       "max": 0.0235,
-      "spread": 0.0186,
+      "spread": 0.0188,
       "typical_step": 0.0005,
-      "largest_step": 0.005,
-      "net_change": -0.0181
+      "largest_step": 0.0052,
+      "net_change": -0.0183
     },
     "category_classifier.macro_f1": {
       "label": "Category macro F1",
@@ -144,13 +144,13 @@
       "better": "up",
       "runs": 14,
       "first": 0.7589,
-      "last": 0.7681,
+      "last": 0.7682,
       "min": 0.7544,
-      "max": 0.7681,
-      "spread": 0.0137,
+      "max": 0.7682,
+      "spread": 0.0138,
       "typical_step": 0.0007,
-      "largest_step": 0.0137,
-      "net_change": 0.0092
+      "largest_step": 0.0138,
+      "net_change": 0.0093
     }
   },
   "from": "2026-11-21T19:35:30Z",

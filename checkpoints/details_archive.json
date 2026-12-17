@@ -1,11 +1,11 @@
 {
   "endpoint": "details_archive",
-  "next_page": 650516,
-  "total_pages": 650515,
+  "next_page": 650530,
+  "total_pages": 650529,
   "remaining": 0,
-  "updated_at": "2026-12-16T18:47:10Z",
+  "updated_at": "2026-12-17T06:11:22Z",
   "last_run_status": "done",
-  "last_run_fetched": 0,
+  "last_run_fetched": 1,
   "last_run_empty": 0,
   "last_run_failed": 0
 }

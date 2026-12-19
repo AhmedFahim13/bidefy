@@ -1,12 +1,12 @@
 {
   "endpoint": "contracts",
   "next_page": 4394,
-  "total_pages": 4579,
-  "newest_id_seen": "1393023",
+  "total_pages": 4589,
+  "newest_id_seen": "1393279",
   "mode": "delta",
-  "updated_at": "2026-12-15T04:48:54Z",
-  "last_run_pages": 38,
-  "last_run_rows": 1648,
+  "updated_at": "2026-12-19T13:59:57Z",
+  "last_run_pages": 35,
+  "last_run_rows": 1829,
   "last_run_status": "done",
   "backfill_completed": true
 }

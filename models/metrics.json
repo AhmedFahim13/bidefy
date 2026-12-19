@@ -1,56 +1,56 @@
 {
   "category_classifier": {
     "accuracy_acted": 0.93,
-    "deferral_rate": 0.0034,
-    "coverage": 0.9966,
-    "accuracy_all": 0.9278,
-    "macro_f1": 0.7707,
-    "n_labels": 580632,
+    "deferral_rate": 0.0037,
+    "coverage": 0.9963,
+    "accuracy_all": 0.9277,
+    "macro_f1": 0.7697,
+    "n_labels": 580636,
     "n_classes": 13,
     "classes_dropped_for_sparsity": [],
-    "threshold": 0.3866,
+    "threshold": 0.391,
     "target_accuracy": 0.93,
     "evaluation": "cross-validated against the sector the portal's CPV codes identify, on tenders whose codes identify one, with buyer priors from the training fold only",
-    "n_tagged": 675768,
+    "n_tagged": 675772,
     "truth_coverage": 0.8592,
     "brief_dropout": 0.3,
     "min_train_margin": 1,
     "labeller": "cpv_sector",
     "use_nature": true,
     "repeats": 3,
-    "deferral_spread": 0.0,
-    "macro_f1_spread": 0.0008,
+    "deferral_spread": 0.0009,
+    "macro_f1_spread": 0.0031,
     "scored_with_brief": true,
-    "trained_at": "2026-12-18T03:49:53Z",
-    "deferral_for_93": 0.0034,
-    "deferral_for_95": 0.0458,
-    "deferral_for_97": 0.101,
+    "trained_at": "2026-12-19T01:52:09Z",
+    "deferral_for_93": 0.0037,
+    "deferral_for_95": 0.0459,
+    "deferral_for_97": 0.1012,
     "accuracy_acted_heldout_bar": 0.93,
-    "deferral_rate_heldout_bar": 0.0034,
+    "deferral_rate_heldout_bar": 0.0036,
     "cost_optimal_points": [
       {
         "wrong_answer_costs": 1,
         "deferral": 0.0,
-        "accuracy": 0.9278
+        "accuracy": 0.9277
       },
       {
         "wrong_answer_costs": 2,
-        "deferral": 0.032,
-        "accuracy": 0.944
+        "deferral": 0.03,
+        "accuracy": 0.9431
       },
       {
         "wrong_answer_costs": 3,
-        "deferral": 0.0903,
-        "accuracy": 0.9667
+        "deferral": 0.0886,
+        "accuracy": 0.9661
       },
       {
         "wrong_answer_costs": 5,
-        "deferral": 0.1373,
-        "accuracy": 0.9792
+        "deferral": 0.1386,
+        "accuracy": 0.9794
       },
       {
         "wrong_answer_costs": 10,
-        "deferral": 0.1994,
+        "deferral": 0.2004,
         "accuracy": 0.9887
       }
     ]
@@ -310,34 +310,34 @@
     "gate": "beats the security route (5.2% against 8.0%) with an honest band",
     "gate_min_awards": 200,
     "security_mape_to_beat": 0.0798,
-    "trained_at": "2026-12-18T04:37:24Z"
+    "trained_at": "2026-12-19T02:18:21Z"
   },
   "blocked": {
     "award_value_model": {
-      "at": "2026-12-18T04:37:23Z",
+      "at": "2026-12-19T02:18:20Z",
       "breaches": [
         {
           "figure": "coverage_80",
           "better": "up",
           "was": 0.7842,
-          "now": 0.7721,
-          "lost": 0.0121,
+          "now": 0.7729,
+          "lost": 0.0113,
           "tolerated": 0.0055
         },
         {
           "figure": "history_coverage_80",
           "better": "up",
           "was": 0.7889,
-          "now": 0.7775,
-          "lost": 0.0114,
-          "tolerated": 0.0082
+          "now": 0.7789,
+          "lost": 0.01,
+          "tolerated": 0.0056
         },
         {
           "figure": "history_mape",
           "better": "down",
           "was": 0.3674,
-          "now": 0.3753,
-          "lost": 0.0079,
+          "now": 0.3754,
+          "lost": 0.008,
           "tolerated": 0.0031
         },
         {
@@ -350,141 +350,141 @@
         }
       ],
       "candidate": {
-        "mape_acted": 0.2042,
+        "mape_acted": 0.2048,
         "mape_naive_median": 0.7996,
-        "coverage_80": 0.7721,
-        "deferral_rate": 0.0648,
-        "band_width_median": 3.02,
+        "coverage_80": 0.7729,
+        "deferral_rate": 0.0652,
+        "band_width_median": 3.03,
         "band_width_p25": 1.45,
-        "band_width_p75": 5.42,
+        "band_width_p75": 5.41,
         "unconditional_spread": 56.9,
         "deferral_at_band_limit": {
-          "4": 0.4306,
-          "6": 0.2537,
-          "8": 0.1443,
-          "12": 0.0619,
-          "20": 0.0181
+          "4": 0.4323,
+          "6": 0.2524,
+          "8": 0.1453,
+          "12": 0.0621,
+          "20": 0.0198
         },
-        "history_n": 102434,
+        "history_n": 102375,
         "history_n_including_declined": 114287,
-        "history_mape": 0.3753,
-        "history_coverage_80": 0.7775,
+        "history_mape": 0.3754,
+        "history_coverage_80": 0.7789,
         "history_band_width_median": 4.87,
         "history_mape_ci95": [
-          0.3726,
-          0.3785
+          0.3724,
+          0.3784
         ],
         "history_coverage_ci95": [
-          0.7749,
-          0.78
+          0.7765,
+          0.7812
         ],
         "history_by_value": {
-          "coverage_per_tender": 0.7775,
-          "coverage_per_taka_estimated": 0.7704,
-          "coverage_per_taka_awarded": 0.677,
-          "mean_error": 0.7262,
-          "mean_error_per_taka_awarded": 0.484,
-          "share_of_escaped_taka_that_escaped_upward": 0.9075,
+          "coverage_per_tender": 0.7789,
+          "coverage_per_taka_estimated": 0.7768,
+          "coverage_per_taka_awarded": 0.6844,
+          "mean_error": 0.7131,
+          "mean_error_per_taka_awarded": 0.4786,
+          "share_of_escaped_taka_that_escaped_upward": 0.9054,
           "strata": [
             {
-              "estimate_from_lakh": 0.21,
-              "estimate_to_lakh": 3.28,
-              "awards": 20483,
-              "mape": 0.4246,
-              "coverage_80": 0.7726,
-              "above_ceiling": 0.158,
-              "below_floor": 0.0694,
-              "band_width_median": 5.68,
-              "award_over_estimate_median": 1.21
+              "estimate_from_lakh": 0.15,
+              "estimate_to_lakh": 3.24,
+              "awards": 20439,
+              "mape": 0.4263,
+              "coverage_80": 0.7724,
+              "above_ceiling": 0.1574,
+              "below_floor": 0.0702,
+              "band_width_median": 5.66,
+              "award_over_estimate_median": 1.23
             },
             {
-              "estimate_from_lakh": 3.29,
-              "estimate_to_lakh": 5.93,
-              "awards": 20487,
-              "mape": 0.3794,
-              "coverage_80": 0.7984,
-              "above_ceiling": 0.1273,
-              "below_floor": 0.0744,
-              "band_width_median": 4.93,
-              "award_over_estimate_median": 1.07
+              "estimate_from_lakh": 3.25,
+              "estimate_to_lakh": 5.9,
+              "awards": 20478,
+              "mape": 0.3764,
+              "coverage_80": 0.8021,
+              "above_ceiling": 0.1287,
+              "below_floor": 0.0691,
+              "band_width_median": 4.89,
+              "award_over_estimate_median": 1.08
             },
             {
-              "estimate_from_lakh": 5.94,
-              "estimate_to_lakh": 10.36,
-              "awards": 20467,
-              "mape": 0.3526,
-              "coverage_80": 0.7779,
-              "above_ceiling": 0.1311,
-              "below_floor": 0.0909,
-              "band_width_median": 4.61,
+              "estimate_from_lakh": 5.91,
+              "estimate_to_lakh": 10.3,
+              "awards": 20496,
+              "mape": 0.3516,
+              "coverage_80": 0.7792,
+              "above_ceiling": 0.1317,
+              "below_floor": 0.089,
+              "band_width_median": 4.62,
               "award_over_estimate_median": 1.02
             },
             {
-              "estimate_from_lakh": 10.37,
-              "estimate_to_lakh": 22.85,
-              "awards": 20509,
-              "mape": 0.3323,
-              "coverage_80": 0.7732,
-              "above_ceiling": 0.1006,
-              "below_floor": 0.1262,
-              "band_width_median": 4.22,
-              "award_over_estimate_median": 0.92
+              "estimate_from_lakh": 10.31,
+              "estimate_to_lakh": 22.74,
+              "awards": 20487,
+              "mape": 0.3333,
+              "coverage_80": 0.7738,
+              "above_ceiling": 0.1016,
+              "below_floor": 0.1247,
+              "band_width_median": 4.23,
+              "award_over_estimate_median": 0.93
             },
             {
-              "estimate_from_lakh": 22.86,
-              "estimate_to_lakh": 3244.79,
-              "awards": 20488,
-              "mape": 0.3837,
-              "coverage_80": 0.7655,
-              "above_ceiling": 0.1019,
-              "below_floor": 0.1326,
-              "band_width_median": 4.98,
-              "award_over_estimate_median": 0.97
+              "estimate_from_lakh": 22.75,
+              "estimate_to_lakh": 3125.47,
+              "awards": 20475,
+              "mape": 0.3806,
+              "coverage_80": 0.7671,
+              "above_ceiling": 0.1023,
+              "below_floor": 0.1306,
+              "band_width_median": 5.0,
+              "award_over_estimate_median": 0.98
             }
           ]
         },
         "history_by_method": {
           "LTM": {
-            "n_acted": 73052,
-            "mape": 0.3393,
-            "coverage_80": 0.7926,
+            "n_acted": 73032,
+            "mape": 0.3392,
+            "coverage_80": 0.794,
             "band_width_median": 4.37,
-            "deferral_rate": 0.0317
+            "deferral_rate": 0.032
           },
           "RFQ": {
-            "n_acted": 10454,
-            "mape": 0.4447,
-            "coverage_80": 0.7391,
-            "band_width_median": 5.71,
-            "deferral_rate": 0.1428
+            "n_acted": 10197,
+            "mape": 0.4396,
+            "coverage_80": 0.7524,
+            "band_width_median": 5.83,
+            "deferral_rate": 0.1638
           },
           "RFQU": {
-            "n_acted": 8761,
-            "mape": 0.4687,
-            "coverage_80": 0.7604,
-            "band_width_median": 6.88,
-            "deferral_rate": 0.2419
+            "n_acted": 8981,
+            "mape": 0.47,
+            "coverage_80": 0.7498,
+            "band_width_median": 6.48,
+            "deferral_rate": 0.2229
           },
           "OTM": {
-            "n_acted": 8037,
-            "mape": 0.4865,
-            "coverage_80": 0.7371,
-            "band_width_median": 6.82,
-            "deferral_rate": 0.3426
+            "n_acted": 8098,
+            "mape": 0.4897,
+            "coverage_80": 0.7362,
+            "band_width_median": 6.78,
+            "deferral_rate": 0.3376
           },
           "RFQL": {
-            "n_acted": 1023,
-            "mape": 0.5022,
-            "coverage_80": 0.7937,
-            "band_width_median": 7.0,
-            "deferral_rate": 0.2279
+            "n_acted": 991,
+            "mape": 0.4867,
+            "coverage_80": 0.8022,
+            "band_width_median": 7.22,
+            "deferral_rate": 0.2521
           },
           "DPM": {
-            "n_acted": 817,
-            "mape": 0.6522,
-            "coverage_80": 0.6756,
-            "band_width_median": 8.47,
-            "deferral_rate": 0.2731
+            "n_acted": 795,
+            "mape": 0.6536,
+            "coverage_80": 0.6541,
+            "band_width_median": 8.21,
+            "deferral_rate": 0.2927
           }
         },
         "projection_method_mix": {
@@ -492,9 +492,9 @@
           "QCBS": 0.0161,
           "IC": 0.0249
         },
-        "live_security_share": 0.8382162936061738,
-        "expected_mape_on_open_tenders": 0.105,
-        "expected_coverage_on_open_tenders": 0.7519,
+        "live_security_share": 0.8381284916201117,
+        "expected_mape_on_open_tenders": 0.1053,
+        "expected_coverage_on_open_tenders": 0.7516,
         "expected_band_width_on_open_tenders": 1.45,
         "security_route_n_total": 419498,
         "security_rows_implausible": 624,
@@ -578,8 +578,8 @@
         "n_test": 182801,
         "test_from": "2025-05-29",
         "train_last_signed": "2025-05-28",
-        "trained_at": "2026-12-18T04:37:23Z",
-        "model_version": "award-20261218"
+        "trained_at": "2026-12-19T02:18:20Z",
+        "model_version": "award-20261219"
       }
     }
   }

@@ -144,13 +144,13 @@
       "better": "up",
       "runs": 5,
       "first": 0.7569,
-      "last": 0.7698,
+      "last": 0.7692,
       "min": 0.7544,
-      "max": 0.7698,
-      "spread": 0.0154,
+      "max": 0.7692,
+      "spread": 0.0148,
       "typical_step": 0.0009,
-      "largest_step": 0.0154,
-      "net_change": 0.0129
+      "largest_step": 0.0148,
+      "net_change": 0.0123
     }
   },
   "from": "2026-11-26T05:41:36Z",

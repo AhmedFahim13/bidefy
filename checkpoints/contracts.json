@@ -4,9 +4,9 @@
   "total_pages": 4609,
   "newest_id_seen": "1401218",
   "mode": "delta",
-  "updated_at": "2026-12-25T15:37:41Z",
-  "last_run_pages": 35,
-  "last_run_rows": 1470,
+  "updated_at": "2026-12-26T14:47:38Z",
+  "last_run_pages": 4,
+  "last_run_rows": 50,
   "last_run_status": "done",
   "backfill_completed": true
 }

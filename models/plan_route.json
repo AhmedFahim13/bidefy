@@ -3,7 +3,7 @@
     "n": 7249,
     "centre": -0.10109611687136875,
     "lo": -0.19628352452099712,
-    "hi": -0.003434451395230052
+    "hi": -0.0034344513952300516
   },
   "by_method": {
     "OTM": {
@@ -15,5 +15,5 @@
   },
   "active": true,
   "reason": "beats the security route (4.9% against 8.2%) with an honest band",
-  "version": "plan-20261226"
+  "version": "plan-20261228"
 }
